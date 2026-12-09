@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>김민정</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="./site.css" media="screen" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="main-header">
+      <h1>김민정</h1>
+    </header>
+
+    <main class="flow-1" style="--flow-space-1: var(--space-xl)">
+      <section class="section-introduction">
+        <h2>소개</h2>
+
+        <div class="flow" style="--flow-space: var(--space-m)">
+          <p>본질적인 이해를 바탕으로 뛰어난 결과물을 창출합니다.</p>
+          <ul class="prose-list">
+            <li>깊은 이해는 언제나 가치 있다고 믿습니다.</li>
+            <li>
+              기술을 정확하게 이해하고 상황에 가장 적합한 것을 선택하는 것을
+              좋아합니다.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section-activities">
+        <h2>수상 내역 및 자격증</h2>
+        <ul class="prose-list">
+          <li>TOEIC (975점)</li>
+          <li>정보처리기능사</li>
+          <li>2025년도 교내 해커톤 최우수상</li>
+          <li>2026년도 교내 해커톤 우수상</li>
+          <li>TOPCIT 성적우수자 입상 (고등 부문)</li>
+        </ul>
+      </section>
+
+      <section class="section-projects">
+        <h2>프로젝트</h2>
+
+        <div class="flow" style="--flow-space: var(--space-xl)">
+          <section
+            class="section-project flow-1"
+            style="--flow-space-1: var(--space-l)"
+          >
+            <hgroup class="flow" style="--flow-space: var(--space-m)">
+              <div class="heading-container">
+                <h3>Class3</h3>
+                <ul class="badges">
+                  <li class="badge badge-date">2022.07.01-2025.02.27</li>
+                  <li class="badge badge-role">전체 프로젝트 개발 및 유지보수</li>
+                </ul>
+              </div>
+              <img
+                alt=""
+                src="./images/project-class3-banner.webp"
+                width="700"
+              />
+              <p>
+                전자칠판에 출력하여 학교 시간표와 급식 등 학교 정보를 제공하기
+                위한 웹사이트입니다. 중학교 1학년 2학기부터 졸업 전까지 전체
+                프로젝트 개발 및 유지보수를 진행하였습니다.
+              </p>
+            </hgroup>
+
+            <section class="flow" style="--flow-space: var(--space-m)">
+              <h4>자체 빌드 시스템 구성</h4>
+
+              <ul class="prose-list">
+                <li>
+                  전자칠판의 Chrome 69 환경에서 CSS 및 JavaScript 최신 기능이
+                  지원되지 않는 것을 동기로, 별도 UI 라이브러리 사용 없는 자체
+                  빌드 시스템을 구성하였습니다.
+                </li>
+                <li>
+                  HTML: prerendering/런타임 시 SSR을 구분한 템플릿 시스템을
+                  구성하였습니다.
+                </li>
+                <li>
+                  CSS: Flexbox의 gap 프로퍼티를 지원하기 위해 PostCSS 자체
+                  플러그인을 작성하였습니다. lobotomized owl selector, margin
+                  프로퍼티, @supports at-rule을 기반으로 구현하였습니다.
+                </li>
+                <li>
+                  JavaScript: 자체 번들링, 환경변수 설정, 서버-클라이언트 간
+                  공유 JS 파일을 구성하였습니다. 개발자 편의와 구현 내부 복잡도
+                  등을 고려해보게 되었습니다.
+                </li>
+              </ul>
+            </section>
+
+            <section class="flow" style="--flow-space: var(--space-m)">
+              <h4>네이티브 HTTP caching 기능을 통한 API 캐싱 구현</h4>
+              <ul class="prose-list">
+                <li>
+                  바닐라 스택에서의 API 캐싱을 간단하게 구현하기 위해 브라우저의
+                  자체 HTTP caching 기능을 사용하는 시도를 하였습니다.
+                </li>
+                <li>
+                  서버 측에서의 Cache-Control header를 제어하기 위해 자체
+                  서버에서 외부 API를 wrap 하도록 구성하였습니다.
+                </li>
+              </ul>
+            </section>
+
+            <section class="flow" style="--flow-space: var(--space-m)">
+              <h4>Temporal API 도입을 통한 타임존 문제 해결</h4>
+              <ul class="prose-list">
+                <li>
+                  클라이언트와 서버 간 타임존 불일치로 인해 시간 정보를 올바르게
+                  불러오지 못하는 문제가 발생했습니다.
+                </li>
+                <li>
+                  올바른 날짜/시간 의미를 담은 구현을 위해 JavaScript의 새로운
+                  Temporal API를 도입하였습니다.
+                </li>
+                <li>
+                  이를 통해 타임존 문제를 해결함과 동시에, 코드에 날짜/시간
+                  의미를 직접적으로 담아 가독성을 높일 수 있었습니다.
+                </li>
+              </ul>
+            </section>
+
+            <section class="flow" style="--flow-space: var(--space-m)">
+              <h4>시간표 기능의 동기화를 위한 기능 고민</h4>
+              <ul class="prose-list">
+                <li>
+                  나이스 API가 실제 시간표와 일치하지 않는 경우가
+                  빈번하였습니다. 이에 학생들이 전자칠판에 표시된 시간표를
+                  신뢰할 수 있는 방법을 고민하였습니다.
+                </li>
+                <li>
+                  컴시간 API를 reverse engineer 하고 실패할 경우 기존 나이스
+                  API로 fallback 하도록 하였습니다.
+                </li>
+                <li>
+                  학생들이 각 과목을 직접 override 할 수 있는 기능을
+                  추가하였습니다.
+                </li>
+              </ul>
+            </section>
+
+            <section class="flow" style="--flow-space: var(--space-m)">
+              <h4>회고</h4>
+              <ul class="prose-list">
+                <li>
+                  혼자 개발을 주도하다 보니 기술적 트레이드오프와 더불어 개인의
+                  취향 (taste) 을 반영한 즐거운 기술 선택을 할 수 있어
+                  뜻깊었습니다. 다만 협업 환경에 대한 고려가 적은 상황에서
+                  코드를 구성한 점은 아쉬웠으며, 협업 경험을 쌓기 위해
+                  소프트웨어마이스터고등학교에 입학하게 된 계기가 되었습니다.
+                </li>
+                <li>
+                  약 2년 반 동안 유지보수를 진행하며 피드백을 기반으로 한 사용자
+                  경험 개선에 노력하였습니다. 프로덕트에 진심을 다하며 최적의
+                  접근성 및 사용자 경험을 제공하기 위해 고민했던 것이
+                  뜻깊었습니다.
+                </li>
+              </ul>
+            </section>
+          </section>
+
+          <section
+            class="section-project flow-1"
+            style="--flow-space-1: var(--space-l)"
+          >
+            <hgroup class="flow" style="--flow-space: var(--space-m)">
+              <div class="heading-container">
+                <h3>MindSeed</h3>
+                <ul class="badges">
+                  <li class="badge badge-date">2026.03.02-진행 중</li>
+                  <li class="badge badge-role">프로젝트 주도 및 Backend 개발</li>
+                </ul>
+              </div>
+              <img
+                alt=""
+                src="./images/project-mindseed-banner.webp"
+                width="700"
+              />
+              <p>
+                자신의 캐릭터를 돌보며 감정을 돌보고, 작은 실천으로 마음의
+                변화를 만들어가는 게임형 정신건강 케어 서비스입니다. 4명으로
+                이루어진 팀을 주도하고 백엔드 개발을 담당하였습니다.
+              </p>
+            </hgroup>
+
+            <section class="flow" style="--flow-space: var(--space-m)">
+              <h4>Shared API schema 기반 프론트엔드 및 백엔드 작성 간편화</h4>
+              <ul class="prose-list">
+                <li>
+                  Zod를 사용하여 프론트엔드와 백엔드 간의 API schema를
+                  공유하도록 하였습니다. 이후 네트워크 통신에서의
+                  직렬화/역직렬화도 자동화하여 담당하도록 하였습니다.
+                </li>
+                <li>
+                  프론트엔드와 백엔드 간 API 작성 병목이 줄어들어 개발 속도가
+                  향상될 수 있었습니다.
+                </li>
+                <li>
+                  별도의 API 명세를 작성하지 않아, 구체적인 사용법과 같은
+                  schema에서 드러나지 않는 정보를 작성하기 어려웠다는 한계가
+                  존재하였습니다.
+                </li>
+              </ul>
+            </section>
+
+            <section class="flow" style="--flow-space: var(--space-m)">
+              <h4>TDD 기반 백엔드 코드 작성</h4>
+              <ul class="prose-list">
+                <li>
+                  Service 코드에서의 integration test를 중심으로 TDD를
+                  진행하였습니다.
+                </li>
+                <li>
+                  적절한 테스트 케이스의 기준을 고민하였고, 테스트 코드를
+                  작성하는 과정에서 자연스럽게 모듈이 담당하는 경계가 무엇인지를
+                  생각해볼 수 있었습니다.
+                </li>
+                <li>
+                  테스트 코드가 단순 검증을 넘어 코드를 작성하고 생각하는 방식에
+                  영향을 미칠 수 있음을 느꼈습니다.
+                </li>
+                <li>
+                  테스트 케이스를 선정하기 위해 고민하는 과정에서 애플리케이션
+                  테스트에 대한 이론과 경험이 부족하다는 것을 느꼈고, 이론과
+                  실용 두 관점에서 적절한 테스트 케이스란 무엇인지 알아보기 위한
+                  동기부여가 되었습니다.
+                </li>
+              </ul>
+            </section>
+
+            <section class="flow" style="--flow-space: var(--space-m)">
+              <h4>GitHub Issues 기반 초기 기능 구현 현황 관리</h4>
+              <ul class="prose-list">
+                <li>
+                  개발팀에서 GitHub Issues와 Notion을 동시에 사용하는 것이 본
+                  프로젝트에서는 불필요하다고 판단되었습니다. 이에 기능 구현
+                  현황을 모두 GitHub Issues 및 milestone 기반으로 관리하도록
+                  하였습니다.
+                </li>
+                <li>
+                  백엔드/프론트엔드 구현 현황을 label로 관리하고, label을
+                  자동으로 관리하는 자동화 스크립트를 작성하였습니다.
+                </li>
+                <li>
+                  이슈는 회의 시 구현 현황의 single source of truth으로
+                  사용하였습니다.
+                </li>
+              </ul>
+            </section>
+
+            <section class="flow" style="--flow-space: var(--space-m)">
+              <h4>회고</h4>
+              <ul class="prose-list">
+                <li>
+                  프로젝트 진행을 주도하면서 성공적인 진행에는 무엇보다 오너십과
+                  태도가 중요하다는 것을 느꼈습니다.
+                </li>
+                <li>
+                  백엔드 아키텍처에 대한 이해가 부족한 상태로 개발을 진행하다
+                  보니 코드 작성에 확신이 없었다는 점이 아쉬웠고, 애플리케이션
+                  테스트와 아키텍처 이론에 관심을 가지게 되었습니다.
+                </li>
+              </ul>
+            </section>
+          </section>
+
+          <section
+            class="section-project flow-1"
+            style="--flow-space-1: var(--space-l)"
+          >
+            <hgroup class="flow" style="--flow-space: var(--space-m)">
+              <div class="heading-container">
+                <h3>YICHE</h3>
+                <ul class="badges">
+                  <li class="badge badge-date">2026.07.01-2026.08.14</li>
+                  <li class="badge badge-role">전체 프로젝트 개발</li>
+                  <li class="badge badge-link">
+                    <a href="https://github.com/kimsaram32/yiche-lang">GitHub</a>
+                  </li>
+                </ul>
+              </div>
+              <img
+                alt=""
+                src="./images/Frame 95.png"
+                width="700"
+              />
+              <p>
+                프로그래밍 언어 이론 학습 및 구현을 위해 진행한 간단한 토이 언어
+                개발 프로젝트입니다. C언어를 사용하여 표준 라이브러리 이외의
+                외부 라이브러리 사용 없이 개발함으로써 로우레벨 프로그래밍을
+                경험했습니다.
+              </p>
+            </hgroup>
+
+            <section class="flow" style="--flow-space: var(--space-m)">
+              <h4>프로그래밍 언어 자체 문법 정의 및 구현</h4>
+              <ul class="prose-list">
+                <li>
+                  EBNF 형식으로 프로그래밍 언어의 문법을 정의하고, tokenizer와
+                  parser, AST 노드를 자체 구현하였습니다.
+                </li>
+              </ul>
+            </section>
+
+            <section class="flow" style="--flow-space: var(--space-m)">
+              <h4>AST 노드의 자료구조 표현 고민</h4>
+              <ul class="prose-list">
+                <li>
+                  초기 코드에서는 AST 노드의 타입별 데이터 저장을 중첩 포인터로
+                  구현하였으나, 가독성 측면에서 불편함을 느꼈습니다. 이에 성능
+                  및 메모리 관리 또한 고려하여 tagged union 방식으로
+                  리팩토링하였습니다.
+                </li>
+                <li>
+                  데이터는 같더라도 그것을 코드로 표현하는 방법은 여러 가지이며,
+                  올바름과 성능 뿐만 아니라 가독성과 확장성 등도 고려되어야 함을
+                  알게 되었습니다.
+                </li>
+              </ul>
+              <img
+                alt="기존 자료구조와 변경 자료구조를 비교하여 보여주는
+              다이어그램입니다. 기존 자료구조는 ast_node_t 구조체 타입으로,
+              ast_node_type_t 열거형 타입의 type 멤버와 void 포인터 타입의
+              payload 멤버로 이루어져 있습니다. payload 멤버를 통해 노드 타입
+              별로 별도의 페이로드를 저장하는 중첩 포인터 형태입니다. 새
+              자료구조는 기존 자료구조와 동일한 멤버를 가지되, payload의 타입을
+              union으로 변경하였습니다. 중첩 포인터를 제거하고, type 멤버의
+              열거형 값에 따라 payload를 액세스하는 구조입니다."
+                src="./images/project-yiche-data-structures.webp"
+                width="600"
+              />
+            </section>
+
+            <section>
+              <h4>CMake 기반 테스트 실행 자동화</h4>
+              <ul class="prose-list">
+                <li>
+                  기능 추가나 리팩토링 시 코드의 올바른 동작을 수동 검증하는
+                  것에서 번거로움을 느꼈습니다.
+                </li>
+                <li>
+                  tokenizer와 parser 출력에 대한 golden test를 작성하고, CMake와
+                  자체 shell script를 통해 테스트 실행을 자동화하였습니다.
+                </li>
+                <li>
+                  테스트 케이스의 필요성을 몸소 느끼고 실행까지 옮겨볼 수
+                  있었습니다.
+                </li>
+              </ul>
+            </section>
+
+            <section class="flow" style="--flow-space: var(--space-m)">
+              <h4>로우레벨 프로그래밍 기초 훈련</h4>
+              <ul class="prose-list">
+                <li>
+                  manual memory management, 입출력 계약 정의 및 검증을 진행하며
+                  로우레벨 프로그래밍의 기초를 다졌습니다.
+                </li>
+                <li>
+                  하이레벨 프로그래밍보다 각 서브루틴 수준에서의 멘탈모델을
+                  길러야 한다는 점이 어렵지만 흥미로웠습니다.
+                </li>
+              </ul>
+            </section>
+
+            <section class="flow" style="--flow-space: var(--space-m)">
+              <h4>회고</h4>
+              <ul class="prose-list">
+                <li>
+                  기존에 해오던 하이레벨 프로그래밍보다 자유도가 높고, 여러
+                  측면에서의 성능을 신경써야 했다는 점에서 새로웠습니다.
+                </li>
+                <li>
+                  기존에는 코드 컨벤션을 지키고 관용적인 패턴을 따르며 코드를
+                  작성하는 것이 습관화되어 있었습니다. 그러나 상황에 따라 기존
+                  패턴에서 벗어난 코드 작성이 더 나은 결과물을 창출해낼 수
+                  있음을 알게 되었습니다. 이에 따라 관용적인 코드가 반드시
+                  적절한 것만은 아니며, 문제 상황에 맞는 적절한 해결책을
+                  고민하는 것의 중요성을 알 수 있었습니다.
+                </li>
+              </ul>
+            </section>
+          </section>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
